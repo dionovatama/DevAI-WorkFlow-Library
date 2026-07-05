@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "title": "Setup Auth dengan NextAuth",
+    "snippet": "Konfigurasi provider Google dan GitHub untuk autentikasi Next.js App Router...",
+    "aiUsed": "Claude 3.5 Sonnet",
+    "tools": ["VS Code", "Git", "Next.js"],
+    "prompt": "Buatkan konfigurasi NextAuth.js dengan provider Google dan GitHub untuk Next.js App Router, termasuk session callback yang menyimpan role user.",
+    "output": "// auth.config.ts\nexport const authConfig = {\n  providers: [Google, GitHub],\n  callbacks: {\n    session({ session, token }) {\n      session.user.role = token.role;\n      return session;\n    }\n  }\n};",
+    "timestamp": "2026-07-01T10:30:00Z"
+  },
+  {
+    "id": 2,
+    "title": "Debugging CORS Error di API",
+    "snippet": "Menemukan penyebab CORS blocked saat fetch dari frontend ke Express backend...",
+    "aiUsed": "GPT-4o",
+    "tools": ["Postman", "Node.js"],
+    "prompt": "Kenapa request dari localhost:3000 ke API di localhost:5000 kena CORS error padahal udah pasang cors middleware?",
+    "output": "Masalahnya middleware cors dipasang setelah route didefinisikan. Pindahkan app.use(cors()) sebelum semua app.get/post.",
+    "timestamp": "2026-07-02T14:15:00Z"
+  },
+  {
+    "id": 3,
+    "title": "Optimasi Query PostgreSQL",
+    "snippet": "Menambahkan index pada kolom yang sering di-query untuk mempercepat...",
+    "aiUsed": "Claude 3.5 Sonnet",
+    "tools": ["pgAdmin", "PostgreSQL"],
+    "prompt": "Query SELECT ini lambat kalau tabel udah 1 juta baris, gimana cara optimasinya?",
+    "output": "CREATE INDEX idx_user_email ON users(email);\n-- pastikan kolom yang di WHERE/JOIN punya index",
+    "timestamp": "2026-07-02T09:00:00Z"
+  },
+  {
+    "id": 4,
+    "title": "Setup CI/CD dengan GitHub Actions",
+    "snippet": "Membuat workflow otomatis untuk testing dan deployment ke server...",
+    "aiUsed": "Gemini 1.5 Pro",
+    "tools": ["GitHub Actions", "Docker"],
+    "prompt": "Buatkan workflow GitHub Actions buat run test terus deploy ke server pas push ke branch main.",
+    "output": "name: CI/CD\non:\n  push:\n    branches: [main]\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4",
+    "timestamp": "2026-07-03T16:45:00Z"
+  },
+  {
+    "id": 5,
+    "title": "Refactor Component ke TypeScript",
+    "snippet": "Migrasi komponen React lama dari JavaScript ke TypeScript dengan tipe ketat...",
+    "aiUsed": "Claude 3.5 Sonnet",
+    "tools": ["VS Code", "TypeScript"],
+    "prompt": "Tolong convert component React ini dari JS ke TypeScript dengan proper typing buat props-nya.",
+    "output": "type ButtonProps = {\n  label: string;\n  onClick: () => void;\n};\n\nfunction Button({ label, onClick }: ButtonProps) { ... }",
+    "timestamp": "2026-07-04T11:20:00Z"
+  },
+  {
+    "id": 6,
+    "title": "Implementasi Rate Limiting API",
+    "snippet": "Menambahkan middleware rate limiter untuk mencegah abuse pada endpoint publik...",
+    "aiUsed": "DeepSeek Coder",
+    "tools": ["Redis", "Express"],
+    "prompt": "Gimana cara bikin rate limiting per-IP buat endpoint public API pake Redis?",
+    "output": "const limiter = rateLimit({\n  store: new RedisStore({ client: redisClient }),\n  windowMs: 15 * 60 * 1000,\n  max: 100\n});",
+    "timestamp": "2026-07-05T08:00:00Z"
+  }
+]
