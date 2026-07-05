@@ -1,14 +1,42 @@
 @import "tailwindcss";
 
+/* Wajib di Tailwind v4: bikin dark: jalan berdasar class .dark di <html>,
+   bukan ikut prefers-color-scheme browser */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-bg-base: #0b0f19;
-  --color-bg-elevated: #0f172a;
+  /* Brand accent — ungu-biru */
   --color-accent: #7c3aed;
   --color-accent-light: #a78bfa;
+
+  /* Semantic tokens — default (light mode) */
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-card: #f8f7ff;
+  --color-card-foreground: #0f172a;
+  --color-border: #e5e0f5;
+  --color-muted: #f1effa;
+  --color-muted-foreground: #64748b;
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
+}
+
+/* Override token pas class .dark aktif di <html> */
+.dark {
+  --color-background: #0b0f19;
+  --color-foreground: #e2e8f0;
+  --color-card: #0f172a;
+  --color-card-foreground: #e2e8f0;
+  --color-border: #1e293b;
+  --color-muted: #131b2e;
+  --color-muted-foreground: #94a3b8;
+  --color-primary: #60a5fa;
+  --color-primary-foreground: #0b0f19;
 }
 
 body {
-  background-color: var(--color-bg-base);
-  color: #e2e8f0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
   font-family: var(--font-sans, sans-serif);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
