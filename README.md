@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Workflow Library
 
-## Getting Started
+Platform dokumentasi workflow & interaksi developer dengan AI — prompt, tools yang dipakai, output, dan catatan. Awalnya bernama **DevAI Workflow Log**, berkembang jadi **AI Workflow Library**.
 
-First, run the development server:
+> Status: dalam pengembangan aktif. Frontend berjalan dengan data statis/mocking; backend belum terhubung.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Bahasa**: TypeScript
+- **Styling**: Tailwind CSS v4 (token warna via `@theme`, dark mode manual lewat class `.dark`)
+- **Icon**: [lucide-react](https://lucide.dev)
+- **Animasi**: [motion](https://motion.dev) (dulunya Framer Motion)
+- **Backend** *(belum terhubung)*: Python (Flask/Django) + PostgreSQL — dikerjakan terpisah
+
+## Struktur Project
+
+```
+src/
+├── app/
+│   ├── (marketing)/       # Landing page (Hero, Card Dokumentasi)
+│   │   └── page.tsx
+│   ├── components/        # Navbar, LogCard, LatestDocs, ThemeToggle, dll.
+│   ├── globals.css        # Design token (@theme) + dark mode
+│   └── layout.tsx         # Root layout
+├── data/
+│   └── logs.json          # Data statis workflow (sementara, sebelum backend terhubung)
+├── lib/
+│   └── ai-meta.ts         # Mapping nama AI → icon & warna
+└── types/
+    └── workflow.ts        # Tipe data Workflow
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Menjalankan Project
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-## Learn More
+## Scope
 
-To learn more about Next.js, take a look at the following resources:
+### Landing Page
+- [x] Navbar (logo, toggle tema)
+- [x] Hero section (judul gradient, deskripsi, tombol Create Workflow, animasi entrance)
+- [x] Card Dokumentasi (grid workflow terbaru, animasi scroll-reveal)
+- [ ] Footer
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Dashboard (`/dashboard`)
+- [ ] Grid/list semua workflow (tanpa filter kategori/difficulty)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Halaman Detail (`/workflow/[id]`)
+- [ ] Prompt block, output/hasil, metadata (AI + tools)
 
-## Deploy on Vercel
+### Di luar scope (sengaja tidak dibuat)
+Testimonials, Pricing, Stats, FAQ, CTA akhir terpisah, filter kategori/difficulty di Dashboard.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Catatan
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Data pada `src/data/logs.json` masih statis dan akan diganti begitu backend (Python + PostgreSQL) selesai dan terhubung.
+- Beberapa file dari iterasi desain PRD lama (`Sidebar.tsx`, versi lama `Footer.tsx`, dll.) sedang dibersihkan secara bertahap.
